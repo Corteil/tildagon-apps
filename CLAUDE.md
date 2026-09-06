@@ -4,84 +4,63 @@ Context for Claude Code sessions in this repo.
 
 ## What this repo is
 
-Two unrelated things live here:
+**A landing page, not an app.** The Tildagon app store discovers one app per repository
+(it reads `tildagon.toml` from the repo root), so each published app lives in its own repo
+and this one just indexes them. See `README.md` for the app table and the publishing
+steps — follow those, don't restate them.
 
-1. **An index of Tildagon badge apps** (`README.md`). The Tildagon app store discovers
-   one app per repository, so the actual apps live in their own repos and this is a
-   landing page linking to them. Publishing rules are in `README.md` — don't restate
-   them, follow them.
-2. **A hardware design plan** under `hardware/rp2350-hdmi-hexpansion/` — an RP2350-based
-   hexpansion that puts the badge's screen on HDMI. Pre-schematic: `README.md` (the plan)
-   and `bom.csv`. **No KiCad files exist yet.** Nothing has been built.
+Practically, that means **most work here is editing `README.md`**. If you're asked to
+change an app, the change belongs in that app's own repo, not this one.
 
-Currently on branch `claude/rp2350-hdmi-hexpanson-6lloj9`, PR
-[#1](https://github.com/Corteil/tildagon-apps/pull/1).
+## Badge internals worth knowing
 
-## Reference sources — not vendored, clone them
-
-Nearly every fact in the hardware plan is derived from these. They are **not** in this
-repo. If you need to check something, clone them rather than reasoning from memory:
+Apps run on Tildagon OS ([emfcamp/badge-2024-software](https://github.com/emfcamp/badge-2024-software)).
+Clone it rather than guessing at the API — it isn't vendored here:
 
 ```bash
-git clone --depth 1 https://github.com/emfcamp/badge-2024-hardware
 git clone --depth 1 https://github.com/emfcamp/badge-2024-software
 ```
 
-* **badge-2024-hardware** — KiCad projects. `hexpansion/` has the outline template and the
-  20-pad edge connector footprint (start layout from this). `tildagon-base/sfps.kicad_sch`
-  has the port power switch; `tildagon-base.kicad_pcb` has the connector positions.
-* **badge-2024-software** — Tildagon OS. `drivers/gc9a01/display.c` is the framebuffer and
-  blit path; `components/ctx/` is the graphics library; `modules/system/hexpansion/` is the
-  EEPROM handling.
+Things that constrain app code, checked against that source:
 
-## Working rules for the hardware plan
+* **The display is 240×240 and round.** Corners of the square framebuffer are drawn but
+  never visible. `drivers/gc9a01/display.c` holds one static RGB565 framebuffer; every app
+  goes through `display.get_ctx()` and `display.end_frame(ctx)`.
+* **Graphics is `ctx`** (Øyvind Kolås) — an immediate-mode 2D vector library with an
+  HTML5-canvas-shaped API, reached through the `uctx` MicroPython binding in
+  `drivers/gc9a01/mp_uctx.c`. There is no framebuf or sprite engine.
+* **One font** is compiled in (`EMFCampFont`); a comment in `ctx_config.h` notes the
+  partition is full. Images are stb_image, **PNG/GIF/JPEG only**, 32 textures max.
+* **`components/st3m/st3m_gfx.h` lies.** It advertises pixel-doubling, an OSD layer,
+  palette modes, `smart_redraw` and an `st3m_gfx_fb()` accessor. `st3m_gfx.c` is 283 lines
+  implementing five functions and none of that — it's inherited from the flow3r badge.
+  **Always check the `.c` before believing that header.**
+* Hexpansion ports give 3V3 at ~600 mA, a private I2C bus, four fast GPIO (`hs_1..hs_4`,
+  direct to the ESP32-S3) and five slow ones behind an I/O expander.
 
-**Verify against source, not documentation.** Three times in this project the
-documentation or a header said something the code contradicted:
+`tildagon.badge.emfcamp.org` is frequently unreachable from sandboxed environments. Use the
+repos instead — they can't drift from the hardware anyway.
 
-* `tildagon.badge.emfcamp.org` is frequently unreachable from sandboxed environments.
-  Use the repos instead — they can't drift from the hardware anyway.
-* `components/st3m/st3m_gfx.h` advertises pixel-doubling, an OSD layer, palette modes,
-  `smart_redraw` and an `st3m_gfx_fb()` accessor. **`st3m_gfx.c` implements almost none of
-  it** (283 lines, five functions). It is inherited from the flow3r badge. Always check the
-  `.c` before believing that header.
-* Several datasheets in `badge-2024-hardware/datasheets/` are **scanned images** with no
-  extractable text — notably the MT9700. Don't claim to have read one without checking.
+## Moved out: the RP2350 HDMI hexpansion
 
-**Prices in `bom.csv` and §7 are modelled estimates, not quotes.** They were derived from
-published rate cards because `jlcpcb.com` was unreachable. Never present them as quotes,
-and re-check before anyone spends money.
+A design plan for an RP2350-based HDMI hexpansion was developed here and **moved to its own
+project** in commit `804746e`. It is no longer part of this repo.
 
-**The plan states its own uncertainty — preserve that.** Confidence levels, "needs
-measurement", and the four items under "What the bench cannot tell you" in §8 are load
-bearing. If you resolve one, update it; don't quietly firm up language that was hedged on
-purpose.
+If you need it, the last version lives in this repo's history at `cb2855c`:
 
-**Cross-references are by section number** (§3.1, §4.5, risk 12). If you renumber or
-reorder, grep for stale references — this has bitten before.
+```bash
+git show cb2855c:hardware/rp2350-hdmi-hexpansion/README.md
+git show cb2855c:hardware/rp2350-hdmi-hexpansion/bom.csv
+```
 
-## Test hardware on hand
-
-| Board | Variant | PSRAM | Notes |
-|-------|---------|-------|-------|
-| Adafruit Feather RP2350 + HSTX | **RP2350A** — the design's silicon | none (footprint unpopulated) | The design-representative bench |
-| Adafruit Metro RP2350 | RP2350B | 8 MB | PSRAM, microSD and 16 MB flash bench |
-
-Plus the Adafruit 22-pin FPC HSTX→DVI adapter, which fits both. §8 Phase 0 says which
-tests run on which board and why.
-
-## Open external dependencies
-
-Both are on other people's schedules and gate real work — chase them before bench work:
-
-* **VID/PID** assignment from the badge team (risk 15).
-* **`display.get_fb()`** upstream in `badge-2024-software` (risk 4, High). Mirroring — the
-  primary product mode — does not exist without it.
+Don't re-add it here, and don't develop it here — work on it in whichever project now owns
+it. Two things to carry across if you do work on it: its prices were **modelled estimates,
+never quotes**, and its confidence levels and open questions were deliberate — don't firm
+up hedged language without new evidence.
 
 ## Conventions
 
-* Markdown in the plan wraps at ~90 columns. Tables are fine over that.
-* `bom.csv` is the authority for BOM totals; the table in §6 quotes it. If you change one,
-  change both and re-check the arithmetic.
-* Don't add KiCad files without being asked — Phase 1 hasn't started, and the placement
-  study in §4.4 should come first.
+* Markdown wraps at ~90 columns; tables may exceed it.
+* App `.mpy` build artifacts are committed on purpose (see `.gitignore`) so apps can be
+  flashed without `mpy-cross`.
+* MIT licensed.
