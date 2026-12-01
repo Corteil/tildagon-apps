@@ -11,6 +11,11 @@ Apps and hexpansions for the
 
 ## Hexpansions
 
+| Space Unicorn | HDMI-hextension (prototype) |
+|:---:|:---:|
+| <a href="https://github.com/Corteil/tildagon-space-unicorn-hexpansion"><img src="images/space-unicorn/board.png" width="400" alt="Render of the front of the Space Unicorn circuit board"></a> | <a href="https://github.com/Corteil/tildagon-HDMI-hextension"><img src="images/hdmi-hextension/board.png" width="400" alt="3D render of the HDMI-hextension circuit board design"></a> |
+| Design render | Design render of the custom PCB |
+
 | Hexpansion | What it is | State | Badge software |
 |---|---|---|---|
 | [Space Unicorn](https://github.com/Corteil/tildagon-space-unicorn-hexpansion) | ATtiny85 driving WS2812 LEDs over I2C | ATtiny85 code, KiCad design and renders; [registered](https://github.com/emfcamp/hexpansion-firmwares/tree/main/0x1969/0x5355) | Firmware: [Space Unicorn app](https://github.com/Corteil/tildagon-space-unicorn) |
@@ -52,6 +57,10 @@ Install the released apps from the badge's **App store**.
 | [badge-screengrab](https://github.com/Corteil/tildagon-badge-screengrab) | Screen capture over USB | Badge with patched firmware |
 | [Pin Tester Companion](https://github.com/Corteil/tildagon-pin-tester-companion) | GUI and command line for pin testing | Pin Tester app |
 | [mpexplorer](https://github.com/Corteil/mpexplorer) | File explorer over USB | MicroPython boards, including badges |
+
+| Screen captured with badge-screengrab | mpexplorer |
+|:---:|:---:|
+| <a href="https://github.com/Corteil/tildagon-badge-screengrab"><img src="images/badge-screengrab/example.png" width="200" alt="Badge screen showing the App store menu"></a> | <a href="https://github.com/Corteil/mpexplorer"><img src="images/mpexplorer/main.png" width="560" alt="mpexplorer showing files on a Pico 2 and a Tildagon side by side"></a> |
 
 ## Merged contributions
 
