@@ -49,7 +49,6 @@ Install the released apps from the badge's **App store**.
 |---|---|---|
 | [brain-slug](https://github.com/Corteil/tildagon-brain-slug) | A 2022 TiDAL badge as a second processor over USB | Draft, untested |
 | [Spaceagon display tap](https://github.com/Corteil/tildagon-spaceagon-display-tap) | An RP2350 reads the 2026 badge's display bus | Experiment |
-| [SD Max](https://github.com/Corteil/tildagon-sd-max) | SD card read and write speed tests | Experiment |
 
 ## Desktop tools and companion apps
 

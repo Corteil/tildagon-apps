@@ -6,7 +6,7 @@ each app has its own repo. `docs/publishing.md` covers getting an app into the s
 ## State
 
 The tables in the [README](README.md) were updated on 23 December with the camera,
-TildaBASIC, USB Drive, the SD drivers and SD Max.
+TildaBASIC, USB Drive and the SD drivers. SD Max was then taken off the list, at Brian's request.
 
 ## Next
 
