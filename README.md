@@ -27,6 +27,7 @@ Install the released apps from the badge's **App store**.
 | **Media** | | | |
 | Gallery | Browse pictures as thumbnails, full screen or as a slideshow | SD hexpansion; HDMI optional | [Store](https://apps.badge.emfcamp.org/apps/11404002) · [Source](https://github.com/Corteil/Tildagon-gallery) |
 | Audio Player | MP3 and WAV player with album art | SD hexpansion, I2S amps | Not released yet · [Source](https://github.com/Corteil/tildagon-audio-player) |
+| Camera | Live preview and photos from an Arducam Mega 3MP camera | Camera on a hexpansion port; SD hexpansion to save | Not released yet · [Source](https://github.com/Corteil/tildagon-camera) |
 | **Hardware tools** | | | |
 | GPS Info | GPS status and a sky map of the satellites in view | GPS hexpansion | [Store](https://apps.badge.emfcamp.org/apps/31112111) · [Source](https://github.com/Corteil/tildagon-gps-info) |
 | Pin Tester | Inspect and drive hexpansion port pins | Stock badge | [Store](https://apps.badge.emfcamp.org/apps/33102011) · [Source](https://github.com/Corteil/Pin_Tester) |
@@ -36,6 +37,10 @@ Install the released apps from the badge's **App store**.
 | **Utilities** | | | |
 | GPS Clock | Retro GPS watch with sun/moon, tide and compass faces | GPS hexpansion | [Store](https://apps.badge.emfcamp.org/apps/04323241) · [Source](https://github.com/Corteil/tildagon-gps-clock) |
 | File Explorer | Browse and manage files on flash and SD card | Stock badge; SD optional | [Store](https://apps.badge.emfcamp.org/apps/44123041) · [Source](https://github.com/Corteil/file_explorer) |
+| TildaBASIC | Tiny BASIC with graphics, sound and LEDs | Keebdexpansion | [Store](https://apps.badge.emfcamp.org/apps/01101330) · [Source](https://github.com/Corteil/tildagon-basic) |
+| USB Drive | Share the SD card with a computer as a USB drive | SD hexpansion | Not released yet · [Source](https://github.com/Corteil/tildagon-usb-drive) |
+| SD Card | Alternative app/driver for the SD Hexpansion, based on the original firmware | [SD Hexpansion](https://github.com/hairymnstr/sdhexpansion) | Not released yet · [Source](https://github.com/Corteil/sdhexpansion) |
+| Dual SD | Alternative app/driver for the Dual SD Hexpansion, based on the original firmware | [Dual SD Hexpansion](https://github.com/DanNixon/microsd-hexpansion) | Not released yet · [Source](https://github.com/Corteil/tildagon-dual-sd) |
 | Screengrab | Save screenshots from any app, with a web gallery | [Patched firmware](https://github.com/emfcamp/badge-2024-software/pull/454) | [Store](https://apps.badge.emfcamp.org/apps/12003013) · [Source](https://github.com/Corteil/tildagon-screengrab) |
 
 ## Other badge projects
@@ -44,6 +49,7 @@ Install the released apps from the badge's **App store**.
 |---|---|---|
 | [brain-slug](https://github.com/Corteil/tildagon-brain-slug) | A 2022 TiDAL badge as a second processor over USB | Draft, untested |
 | [Spaceagon display tap](https://github.com/Corteil/tildagon-spaceagon-display-tap) | An RP2350 reads the 2026 badge's display bus | Experiment |
+| [SD Max](https://github.com/Corteil/tildagon-sd-max) | SD card read and write speed tests | Experiment |
 
 ## Desktop tools and companion apps
 
