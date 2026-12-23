@@ -39,8 +39,8 @@ Install the released apps from the badge's **App store**.
 | File Explorer | Browse and manage files on flash and SD card | Stock badge; SD optional | [Store](https://apps.badge.emfcamp.org/apps/44123041) · [Source](https://github.com/Corteil/file_explorer) |
 | TildaBASIC | Tiny BASIC with graphics, sound and LEDs | Keebdexpansion | [Store](https://apps.badge.emfcamp.org/apps/01101330) · [Source](https://github.com/Corteil/tildagon-basic) |
 | USB Drive | Share the SD card with a computer as a USB drive | SD hexpansion | Not released yet · [Source](https://github.com/Corteil/tildagon-usb-drive) |
-| SD Card | Alternative app/driver for the SD Hexpansion, based on the original firmware | [SD Hexpansion](https://github.com/hairymnstr/sdhexpansion) | Not released yet · [Source](https://github.com/Corteil/sdhexpansion) |
-| Dual SD | Alternative app/driver for the Dual SD Hexpansion, based on the original firmware | [Dual SD Hexpansion](https://github.com/DanNixon/microsd-hexpansion) | Not released yet · [Source](https://github.com/Corteil/tildagon-dual-sd) |
+| SD Card | Alternative app/driver for the SD Hexpansion, based on Nathan Dumont's original firmware | [SD Hexpansion](https://github.com/hairymnstr/sdhexpansion) | Not released yet · [Source](https://github.com/Corteil/sdhexpansion) |
+| Dual SD | Alternative app/driver for Dan Nixon's Dual SD Hexpansion (original firmware by Dan) | [Dual SD Hexpansion](https://github.com/DanNixon/microsd-hexpansion) | Not released yet · [Source](https://github.com/Corteil/tildagon-dual-sd) |
 | Screengrab | Save screenshots from any app, with a web gallery | [Patched firmware](https://github.com/emfcamp/badge-2024-software/pull/454) | [Store](https://apps.badge.emfcamp.org/apps/12003013) · [Source](https://github.com/Corteil/tildagon-screengrab) |
 
 ## Other badge projects
